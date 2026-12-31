@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --accent:#2563eb; --border:#d4d4d8; }
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:760px; padding:16px; font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.6; }
+header h1 { margin:8px 0 0; font-size:1.6rem; }
+.slogan { margin:4px 0; opacity:.75; }
+.counts { margin:4px 0 16px; font-size:.9rem; opacity:.65; }
+.panel { border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+textarea, input[type=text], input[type=search], select { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font:inherit; background:transparent; color:inherit; }
+.row { display:flex; gap:8px; margin-top:8px; }
+.row input { flex:1; } .row select { width:auto; }
+button { padding:9px 18px; border:1px solid var(--border); border-radius:8px; background:transparent; color:inherit; cursor:pointer; font:inherit; white-space:nowrap; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button.danger { color:#dc2626; }
+.import-form { display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap; font-size:.92rem; }
+.filters .tags { margin:10px 0 0; }
+.card { border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+.card-head { display:flex; gap:8px; align-items:center; font-size:.8rem; opacity:.8; flex-wrap:wrap; }
+.card-head time { margin-left:auto; }
+.badge { border:1px solid var(--border); border-radius:999px; padding:1px 9px; }
+.badge-x_post { border-color:#000; } .badge-status-archived { opacity:.55; }
+.card h3 { margin:8px 0 4px; font-size:1.05rem; word-break:break-word; }
+.card h3 a { color:inherit; }
+.author { margin:0; opacity:.7; font-size:.9rem; }
+.content { margin:6px 0; white-space:pre-wrap; word-break:break-word; opacity:.92; }
+.tags { margin:8px 0 0; }
+.tag { margin-right:8px; text-decoration:none; color:var(--accent); font-size:.9rem; }
+.tag.active { font-weight:700; text-decoration:underline; }
+.actions { display:flex; gap:8px; margin-top:10px; }
+.actions button { padding:5px 14px; font-size:.88rem; }
+.toast { border:1px solid var(--accent); border-radius:10px; padding:10px 14px; margin-bottom:12px; }
+.empty { text-align:center; opacity:.65; padding:36px 12px; border:1px dashed var(--border); border-radius:12px; }
+footer { text-align:center; opacity:.55; font-size:.85rem; padding:18px 0; }
+@media (max-width:560px){ .row{flex-wrap:wrap} .row button{flex:1} }

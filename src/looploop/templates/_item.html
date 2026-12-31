@@ -1,0 +1,25 @@
+<article class="card" id="item-{{ item.id }}">
+  <div class="card-head">
+    <span class="badge badge-{{ item.source_type }}">{{ {'note':'速记','x_post':'X 帖子','web_link':'链接','file':'文件'}[item.source_type] }}</span>
+    <span class="badge badge-status-{{ item.status }}">{{ {'pending':'待提炼','distilled':'已提炼','archived':'已归档'}[item.status] }}</span>
+    <time>{{ item.created_at[:16].replace('T',' ') }}</time>
+  </div>
+  <h3>
+    {% if item.source_url %}<a href="{{ item.source_url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+    {% else %}{{ item.title }}{% endif %}
+  </h3>
+  {% if item.author %}<p class="author">@{{ item.author }}</p>{% endif %}
+  {% if item.content %}<p class="content">{{ item.content[:500] }}{% if item.content|length > 500 %}…{% endif %}</p>{% endif %}
+  {% if item.tags %}
+  <p class="tags">{% for tag in item.tags %}<a class="tag" href="/?tag={{ tag|urlencode }}">#{{ tag }}</a>{% endfor %}</p>
+  {% endif %}
+  <div class="actions">
+    {% if item.status != 'archived' %}
+    <button hx-post="/items/{{ item.id }}/archive" hx-target="#item-{{ item.id }}" hx-swap="outerHTML">归档</button>
+    {% else %}
+    <button hx-post="/items/{{ item.id }}/restore" hx-target="#item-{{ item.id }}" hx-swap="outerHTML">恢复</button>
+    {% endif %}
+    <button class="danger" hx-post="/items/{{ item.id }}/delete" hx-target="#item-{{ item.id }}"
+            hx-swap="outerHTML" hx-confirm="确定删除这条收集吗？">删除</button>
+  </div>
+</article>

@@ -12,6 +12,8 @@ dependencies = [
     "httpx>=0.28",
     "openai>=1.58",
     "pydantic>=2.10",
+    "python-multipart>=0.0.18",
+    "trafilatura>=2.0",
 ]
 
 [project.optional-dependencies]

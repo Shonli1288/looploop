@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looploop 知环 · 收集箱</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+<header>
+  <h1>🔁 Looploop 知环</h1>
+  <p class="slogan">信息进、认知出、工作里用、反馈回。</p>
+  <p class="counts">共 {{ counts.all }} 条 · 待提炼 {{ counts.pending }} · 已提炼 {{ counts.distilled }} · 已归档 {{ counts.archived }}</p>
+</header>
+
+<main>
+  <section class="panel">
+    <form hx-post="/items" hx-target="#items" hx-swap="innerHTML"
+          hx-on::after-request="if(event.detail.successful) this.reset()">
+      <textarea name="text" rows="3" required
+        placeholder="写下想法，或粘贴一个链接（网页 / X 帖子会自动抓取）…"></textarea>
+      <div class="row">
+        <input name="tags" type="text" placeholder="标签，逗号分隔（可选{% if ai_on %}，AI 也会自动打标{% endif %}）">
+        <button type="submit" class="primary">收集</button>
+      </div>
+    </form>
+    <form hx-post="/import" hx-target="#items" hx-swap="innerHTML" enctype="multipart/form-data" class="import-form">
+      <label>导入文件（.md / .txt，可多选）
+        <input type="file" name="files" accept=".md,.markdown,.txt" multiple required>
+      </label>
+      <button type="submit">导入</button>
+    </form>
+  </section>
+
+  <section class="panel filters">
+    <form method="get" action="/" class="row">
+      <input name="q" type="search" value="{{ q }}" placeholder="搜索标题、正文、作者、标签…">
+      <select name="status">
+        <option value="" {% if not status %}selected{% endif %}>全部状态</option>
+        <option value="pending" {% if status=='pending' %}selected{% endif %}>待提炼</option>
+        <option value="distilled" {% if status=='distilled' %}selected{% endif %}>已提炼</option>
+        <option value="archived" {% if status=='archived' %}selected{% endif %}>已归档</option>
+      </select>
+      <button type="submit">筛选</button>
+      {% if q or status or tag %}<a href="/" class="clear">清除</a>{% endif %}
+    </form>
+    {% if all_tags %}
+    <p class="tags">标签：
+      {% for t in all_tags %}<a class="tag {% if t==tag %}active{% endif %}" href="/?tag={{ t|urlencode }}">#{{ t }}</a>{% endfor %}
+    </p>
+    {% endif %}
+  </section>
+
+  <section id="items">
+    {% include "_items.html" %}
+  </section>
+</main>
+<footer>Looploop 知环 · 数据存在本地 SQLite，归你所有。</footer>
+</body>
+</html>

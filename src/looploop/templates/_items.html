@@ -1,0 +1,6 @@
+{% if message %}<div class="toast" role="status">{{ message }}</div>{% endif %}
+{% if items %}
+  {% for item in items %}{% include "_item.html" %}{% endfor %}
+{% else %}
+  <div class="empty">收集箱是空的。把今天的想法、看到的 X 帖子或资料链接丢进来吧。</div>
+{% endif %}
